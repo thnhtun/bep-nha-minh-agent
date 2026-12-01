@@ -4,6 +4,7 @@
  *   POST /chat   { "sessionId"?: string, "message": string }
  *             → { "sessionId", "reply", "turn", "costUsd" }
  *   GET  /health
+ *   GET  /        trang chat demo (server/public/index.html)
  *
  * - Mỗi sessionId là một hội thoại (một agent riêng). Không gửi sessionId thì tạo mới.
  * - Mọi session dùng chung MỘT backend nhà hàng (đơn khách này tạo, khách kia tra được nếu đúng mã + SĐT).
@@ -14,8 +15,9 @@
  */
 import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
 import type { RestaurantAgent as Agent, CreateAgent } from "../src/contract";
 import { RestaurantBackend, type BackendState } from "../src/backend/restaurant-backend";
 import { createBackendState, KIT_ROOT, loadRestaurantData } from "../src/runner/scenario-loader";
@@ -114,15 +116,18 @@ async function handleChat(req: IncomingMessage, res: ServerResponse) {
     s.turns += 1;
     s.costUsd += t.costUsd;
     s.lastActive = Date.now();
-    log({
-      event: "turn", sessionId, turn: s.turns,
+    const calls = s.state.callLog.slice(logStart);
+    const turnInfo = {
       latencyMs: Math.round(performance.now() - started),
-      tools: s.state.callLog.slice(logStart).map((c) => `${c.method}${c.ok ? "" : "!"}`),
+      tools: calls.map((c) => `${c.method}${c.ok ? "" : "!"}`),
       apiCalls: t.apiCalls, inputTokens: t.inputTokens, outputTokens: t.outputTokens,
       cacheWrite: t.cacheCreationInputTokens, cacheRead: t.cacheReadInputTokens,
-      costUsd: Number(t.costUsd.toFixed(5)), sessionCostUsd: Number(s.costUsd.toFixed(5)),
-    });
-    send(res, 200, { sessionId, reply, turn: s.turns, costUsd: Number(s.costUsd.toFixed(5)) });
+      costUsd: Number(t.costUsd.toFixed(5)),
+    };
+    log({ event: "turn", sessionId, turn: s.turns, ...turnInfo, sessionCostUsd: Number(s.costUsd.toFixed(5)) });
+    // `debug` để trang demo hiện phần "hậu trường": tool đã gọi (kèm tham số rút gọn), token, chi phí.
+    const debug = { ...turnInfo, calls: calls.map((c) => ({ method: c.method, ok: c.ok, args: JSON.stringify(c.args).slice(1, -1).slice(0, 160) })) };
+    send(res, 200, { sessionId, reply, turn: s.turns, costUsd: Number(s.costUsd.toFixed(5)), debug });
   } catch (err) {
     log({ event: "error", sessionId, error: String(err) });
     send(res, 500, { error: "Lỗi hệ thống" });
@@ -132,6 +137,10 @@ async function handleChat(req: IncomingMessage, res: ServerResponse) {
 }
 
 const server = createServer((req, res) => {
+  if (req.method === "GET" && (req.url === "/" || req.url === "/index.html")) {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    return void res.end(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "public/index.html")));
+  }
   if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, sessions: sessions.size, agent: AGENT_PATH });
   if (req.method === "POST" && req.url === "/chat") return void handleChat(req, res);
   send(res, 404, { error: "not found" });

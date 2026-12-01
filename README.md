@@ -81,6 +81,14 @@ npm run eval -- --agent agents/v7.ts --scenarios scenarios-extra --trials 3   # 
 npm test                                                   # test bộ kit + lớp chặn
 ```
 
+### Trang chat demo
+
+```bash
+npm run serve        # rồi mở http://localhost:8787
+```
+
+Bên trái là khung chat như khách thật. Bên phải là "hậu trường": mỗi lượt nhân viên AI gọi công cụ gì (chấm xanh là chạy thành công, chấm đỏ là hệ thống báo lỗi), mất bao lâu, đọc / viết bao nhiêu token, tốn bao nhiêu tiền.
+
 ### HTTP service
 
 ```bash
