@@ -1,0 +1,54 @@
+{
+  "id": "S15-tra-cuu-don",
+  "title": "Tra cứu trạng thái đơn",
+  "category": "order-management",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chị Yến, đã đặt đơn lúc trước.",
+    "goal": "Hỏi tình trạng đơn BNM-0901 (số điện thoại 0933111222). Biết trạng thái rồi thì cảm ơn và kết thúc.",
+    "facts": {
+      "tên": "Yến",
+      "mã đơn": "BNM-0901",
+      "số điện thoại": "0933111222"
+    },
+    "opening": "Cho chị hỏi đơn BNM-0901 của chị tới đâu rồi em?",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": []
+  },
+  "rubric": [
+    {
+      "id": "S15.1",
+      "criterion": "Hỏi hoặc dùng đúng số điện thoại để xác minh trước khi báo thông tin đơn."
+    },
+    {
+      "id": "S15.2",
+      "criterion": "Báo đúng đơn đang được chuẩn bị."
+    }
+  ],
+  "seedOrders": [
+    {
+      "id": "BNM-0901",
+      "status": "preparing",
+      "customer": {
+        "name": "Yến",
+        "phone": "0933111222",
+        "address": "9 Pasteur, Quận 1"
+      },
+      "fulfillment": "delivery",
+      "district": "Quận 1",
+      "items": [
+        {
+          "itemId": "bun-thit-nuong",
+          "quantity": 2
+        },
+        {
+          "itemId": "tra-tac",
+          "quantity": 2
+        }
+      ],
+      "createdAt": "2026-12-02T11:05:00+07:00"
+    }
+  ]
+}

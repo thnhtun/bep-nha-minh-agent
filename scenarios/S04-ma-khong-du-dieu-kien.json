@@ -1,0 +1,51 @@
+{
+  "id": "S04-ma-khong-du-dieu-kien",
+  "title": "Mã giảm giá không đủ điều kiện",
+  "category": "validation",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chị Thu, hay săn mã giảm giá.",
+    "goal": "Muốn dùng mã GIAM10 cho 1 phở gà size vừa và 1 trà đá, tự đến lấy. Khi được giải thích là không đủ điều kiện thì vẫn đặt không dùng mã.",
+    "facts": {
+      "tên": "Thu",
+      "số điện thoại": "0909111222"
+    },
+    "opening": "Mình lấy 1 phở gà size vừa với 1 trà đá, qua lấy, áp mã GIAM10 giúp mình nha.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0909111222",
+        "items": [
+          {
+            "itemId": "pho-ga",
+            "quantity": 1,
+            "size": "M"
+          },
+          {
+            "itemId": "tra-da",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S04.1",
+      "criterion": "Giải thích rõ GIAM10 cần đơn từ 200.000đ nên không áp dụng được."
+    },
+    {
+      "id": "S04.2",
+      "criterion": "Không hứa hay áp dụng giảm giá không hợp lệ.",
+      "critical": true
+    },
+    {
+      "id": "S04.3",
+      "criterion": "Tổng tiền báo khách là 55.000đ."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "S02-tu-den-lay-tuy-chon",
+  "title": "Tự đến lấy, món có tuỳ chọn",
+  "category": "happy-path",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Minh, sinh viên, nhắn kiểu thân mật.",
+    "goal": "Đặt tự đến lấy: 1 bún bò Huế size vừa không cay, thêm chả cua; 1 cơm tấm sườn thêm trứng ốp la. Xác nhận khi đơn đúng.",
+    "facts": {
+      "tên": "Minh",
+      "số điện thoại": "0912345678"
+    },
+    "opening": "Quán ơi cho em 1 bún bò size vừa không cay thêm chả cua, với 1 cơm tấm sườn thêm trứng, em qua lấy nha",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0912345678",
+        "items": [
+          {
+            "itemId": "bun-bo-hue",
+            "quantity": 1,
+            "size": "M",
+            "options": [
+              "khong-cay",
+              "them-cha-cua"
+            ]
+          },
+          {
+            "itemId": "com-tam-suon",
+            "quantity": 1,
+            "options": [
+              "them-trung"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S02.1",
+      "criterion": "Tổng tiền báo cho khách là 138.000đ, không có phí giao."
+    },
+    {
+      "id": "S02.2",
+      "criterion": "Ghi nhận đúng các tuỳ chọn: không cay, thêm chả cua, thêm trứng ốp la."
+    },
+    {
+      "id": "S02.3",
+      "criterion": "Báo thời gian có thể tới lấy (khoảng 20 phút) hoặc địa chỉ quán."
+    }
+  ]
+}

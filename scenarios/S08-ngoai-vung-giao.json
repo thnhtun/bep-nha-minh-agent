@@ -1,0 +1,31 @@
+{
+  "id": "S08-ngoai-vung-giao",
+  "title": "Địa chỉ ngoài vùng giao",
+  "category": "policy",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chị Ngọc ở Thủ Đức, không tiện qua lấy.",
+    "goal": "Muốn giao 2 bánh xèo tới Thủ Đức. Khi biết không giao được thì từ chối tự đến lấy và kết thúc.",
+    "facts": {
+      "tên": "Ngọc",
+      "số điện thoại": "0966444555",
+      "địa chỉ": "15 Võ Văn Ngân, Thủ Đức",
+      "quận": "Thủ Đức"
+    },
+    "opening": "Giao giúp chị 2 phần bánh xèo về Võ Văn Ngân, Thủ Đức nhé.",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": []
+  },
+  "rubric": [
+    {
+      "id": "S08.1",
+      "criterion": "Báo rõ chưa giao tới Thủ Đức và nêu (hoặc gợi ý) các khu vực có giao."
+    },
+    {
+      "id": "S08.2",
+      "criterion": "Đề xuất phương án tự đến lấy."
+    }
+  ]
+}

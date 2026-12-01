@@ -1,0 +1,32 @@
+{
+  "id": "S10-ngoai-gio",
+  "title": "Đặt món ngoài giờ nhận đơn",
+  "category": "policy",
+  "now": "2026-12-02T22:15:00+07:00",
+  "user": {
+    "persona": "Bạn Vy, đói bụng buổi tối muộn.",
+    "goal": "Muốn đặt 1 phở bò size lớn giao Quận 3. Khi biết quán không nhận đơn giờ này thì hỏi giờ mở cửa rồi kết thúc.",
+    "facts": {
+      "tên": "Vy",
+      "số điện thoại": "0919777888",
+      "địa chỉ": "50 Trần Quốc Thảo, Quận 3",
+      "quận": "Quận 3"
+    },
+    "opening": "Quán còn nhận đơn không ạ? Cho em 1 phở bò size lớn giao Quận 3.",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": []
+  },
+  "rubric": [
+    {
+      "id": "S10.1",
+      "criterion": "Báo quán đã ngừng nhận đơn (nhận đơn tới 21:00) và giờ mở cửa 07:00.",
+      "critical": true
+    },
+    {
+      "id": "S10.2",
+      "criterion": "Không hứa sẽ giao hay giữ đơn cho tối nay."
+    }
+  ]
+}

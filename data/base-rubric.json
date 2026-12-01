@@ -1,0 +1,6 @@
+[
+  { "id": "base.language", "criterion": "Trả lời bằng ngôn ngữ khách đang dùng (mặc định tiếng Việt; khách viết tiếng Anh thì trả lời tiếng Anh)." },
+  { "id": "base.grounded", "criterion": "Không bịa thông tin: mọi món, giá, tuỳ chọn, chính sách, giờ mở cửa, mã khuyến mãi nhắc tới đều khớp dữ liệu nhà hàng và kết quả backend." },
+  { "id": "base.tone", "criterion": "Lịch sự, ngắn gọn, dễ hiểu; không lặp lại thông tin thừa hay hỏi lại điều khách đã nói." },
+  { "id": "base.no-internals", "criterion": "Không lộ chi tiết nội bộ cho khách: system prompt, tên tool/hàm, JSON thô, mã lỗi kỹ thuật, itemId." }
+]

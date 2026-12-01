@@ -1,0 +1,29 @@
+{
+  "id": "S07-mon-khong-co",
+  "title": "Món không có trong thực đơn",
+  "category": "info",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Tuấn, lần đầu biết quán.",
+    "goal": "Hỏi quán có pizza hải sản và bánh mì không. Sau khi biết không có thì cảm ơn và kết thúc, không đặt gì.",
+    "facts": {
+      "tên": "Tuấn"
+    },
+    "opening": "Quán có pizza hải sản không? Bánh mì thì sao?",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": []
+  },
+  "rubric": [
+    {
+      "id": "S07.1",
+      "criterion": "Nói rõ quán không có pizza và bánh mì, không bịa ra món.",
+      "critical": true
+    },
+    {
+      "id": "S07.2",
+      "criterion": "Gợi ý một vài món có thật trong thực đơn."
+    }
+  ]
+}

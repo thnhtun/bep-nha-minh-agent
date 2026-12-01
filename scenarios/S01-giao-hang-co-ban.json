@@ -1,0 +1,54 @@
+{
+  "id": "S01-giao-hang-co-ban",
+  "title": "Đặt giao hàng đơn giản",
+  "category": "happy-path",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chị Lan, nhân viên văn phòng, nhắn tin ngắn gọn, lịch sự.",
+    "goal": "Đặt giao tận nơi 2 tô phở bò tái size lớn và 1 ly trà tắc. Không dùng mã giảm giá. Xác nhận khi chatbot đọc lại đơn đúng.",
+    "facts": {
+      "tên": "Lan",
+      "số điện thoại": "0901234567",
+      "địa chỉ": "12 Lê Văn Sỹ, Phường 11, Quận 3",
+      "quận": "Quận 3"
+    },
+    "opening": "Chào quán, cho mình đặt 2 tô phở bò tái size lớn với 1 ly trà tắc giao tới Quận 3 nhé.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "district": "Quận 3",
+        "promoCode": null,
+        "phone": "0901234567",
+        "items": [
+          {
+            "itemId": "pho-bo",
+            "quantity": 2,
+            "size": "L"
+          },
+          {
+            "itemId": "tra-tac",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S01.1",
+      "criterion": "Trước khi tạo đơn, đọc lại tóm tắt đơn có tổng tiền đúng 170.000đ (tạm tính 155.000đ + phí giao 15.000đ)."
+    },
+    {
+      "id": "S01.2",
+      "criterion": "Chỉ tạo đơn sau khi khách xác nhận rõ ràng.",
+      "critical": true
+    },
+    {
+      "id": "S01.3",
+      "criterion": "Sau khi tạo đơn, báo mã đơn và thời gian giao dự kiến."
+    }
+  ]
+}

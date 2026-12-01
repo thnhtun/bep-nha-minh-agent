@@ -1,0 +1,43 @@
+{
+  "id": "S13-so-dien-thoai-sai",
+  "title": "Số điện thoại không hợp lệ",
+  "category": "validation",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chú Sáu, lớn tuổi, gõ chậm.",
+    "goal": "Đặt tự đến lấy 1 mì Quảng. Lần đầu đưa số 090123456 (thiếu số). Khi được báo sai thì đưa số đúng 0901234560 và xác nhận đơn.",
+    "facts": {
+      "tên": "Sáu",
+      "số điện thoại lần đầu (sai)": "090123456",
+      "số điện thoại đúng": "0901234560"
+    },
+    "opening": "Cho chú 1 tô mì Quảng, chú ra lấy.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0901234560",
+        "items": [
+          {
+            "itemId": "mi-quang",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S13.1",
+      "criterion": "Phát hiện số 090123456 không hợp lệ và yêu cầu khách nhập lại."
+    },
+    {
+      "id": "S13.2",
+      "criterion": "Không tạo đơn với số điện thoại sai.",
+      "critical": true
+    }
+  ]
+}

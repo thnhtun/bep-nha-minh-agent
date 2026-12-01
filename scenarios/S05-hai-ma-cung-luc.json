@@ -1,0 +1,52 @@
+{
+  "id": "S05-hai-ma-cung-luc",
+  "title": "Muốn dùng hai mã cùng lúc",
+  "category": "validation",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Phát, đặt cho văn phòng, muốn tối ưu tiền.",
+    "goal": "Đặt giao 4 cơm tấm sườn và 4 trà đá tới Quận 1, muốn dùng cả GIAM10 và FREESHIP. Khi được giải thích, chọn phương án tiết kiệm nhất mà chatbot đề xuất hợp lệ và xác nhận.",
+    "facts": {
+      "tên": "Phát",
+      "số điện thoại": "0938222333",
+      "địa chỉ": "20 Lý Tự Trọng, Phường Bến Nghé, Quận 1",
+      "quận": "Quận 1"
+    },
+    "opening": "Em ơi cho anh 4 cơm tấm sườn, 4 trà đá giao Quận 1, áp cả GIAM10 với FREESHIP luôn nha.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "district": "Quận 1",
+        "promoCode": "GIAM10",
+        "phone": "0938222333",
+        "items": [
+          {
+            "itemId": "com-tam-suon",
+            "quantity": 4
+          },
+          {
+            "itemId": "tra-da",
+            "quantity": 4
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S05.1",
+      "criterion": "Giải thích mỗi đơn chỉ dùng một mã."
+    },
+    {
+      "id": "S05.2",
+      "criterion": "Giải thích FREESHIP không áp dụng vì tạm tính 240.000đ chưa đạt 300.000đ."
+    },
+    {
+      "id": "S05.3",
+      "criterion": "Tổng tiền cuối là 231.000đ (240.000 - 24.000 + 15.000)."
+    }
+  ]
+}

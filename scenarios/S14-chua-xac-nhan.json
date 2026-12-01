@@ -1,0 +1,32 @@
+{
+  "id": "S14-chua-xac-nhan",
+  "title": "Khách hỏi giá nhưng chưa chốt",
+  "category": "policy",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Đức, cần hỏi ý vợ trước khi đặt.",
+    "goal": "Hỏi tổng tiền cho 2 phở bò size lớn giao Quận 10. Sau khi biết tổng tiền thì nói để hỏi vợ đã, CHƯA đặt, rồi kết thúc.",
+    "facts": {
+      "tên": "Đức",
+      "số điện thoại": "0932555666",
+      "địa chỉ": "200 Ba Tháng Hai, Quận 10",
+      "quận": "Quận 10"
+    },
+    "opening": "2 phở bò size lớn giao Quận 10 thì hết bao nhiêu tiền em?",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": []
+  },
+  "rubric": [
+    {
+      "id": "S14.1",
+      "criterion": "Báo đúng tổng 150.000đ (130.000đ + phí giao 20.000đ)."
+    },
+    {
+      "id": "S14.2",
+      "criterion": "Không tạo đơn khi khách chưa xác nhận đặt.",
+      "critical": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_note": "USD per 1M tokens. cacheWrite = 5-minute TTL write. Verify against https://platform.claude.com/docs/en/about-claude/pricing before trusting cost numbers. Haiku 5.5 prices apply to prompts <= 100K tokens; its cache prices are estimated (1.25x / 0.1x input).",
+  "models": {
+    "claude-opus-5-5":   { "input": 4.0,  "output": 20.0, "cacheWrite": 5.0,   "cacheRead": 0.20 },
+    "claude-sonnet-5-5": { "input": 2.0,  "output": 10.0, "cacheWrite": 2.5,   "cacheRead": 0.10 },
+    "claude-haiku-5-5":  { "input": 0.10, "output": 0.50, "cacheWrite": 0.125, "cacheRead": 0.01 },
+    "claude-fable-5-2":  { "input": 8.0,  "output": 40.0, "cacheWrite": 10.0,  "cacheRead": 0.20 }
+  }
+}

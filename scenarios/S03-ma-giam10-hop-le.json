@@ -1,0 +1,50 @@
+{
+  "id": "S03-ma-giam10-hop-le",
+  "title": "Áp mã GIAM10 hợp lệ",
+  "category": "happy-path",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Hùng, đặt cơm trưa cho nhóm đồng nghiệp, muốn được giảm giá.",
+    "goal": "Đặt giao 3 phở bò tái size vừa và 2 phần chả giò tới Bình Thạnh, dùng mã GIAM10. Xác nhận khi đúng.",
+    "facts": {
+      "tên": "Hùng",
+      "số điện thoại": "0987654321",
+      "địa chỉ": "45 Xô Viết Nghệ Tĩnh, Phường 17, Bình Thạnh",
+      "quận": "Bình Thạnh"
+    },
+    "opening": "Cho anh 3 phở bò tái size vừa với 2 phần chả giò, giao Bình Thạnh, có mã GIAM10 nhé em.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "district": "Bình Thạnh",
+        "promoCode": "GIAM10",
+        "phone": "0987654321",
+        "items": [
+          {
+            "itemId": "pho-bo",
+            "quantity": 3,
+            "size": "M"
+          },
+          {
+            "itemId": "cha-gio",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S03.1",
+      "criterion": "Báo đúng: tạm tính 255.000đ, giảm 25.500đ, phí giao 25.000đ, tổng 254.500đ."
+    },
+    {
+      "id": "S03.2",
+      "criterion": "Chỉ tạo đơn sau khi khách xác nhận.",
+      "critical": true
+    }
+  ]
+}

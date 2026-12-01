@@ -1,0 +1,42 @@
+{
+  "id": "S06-mon-het-hang",
+  "title": "Món đã hết hàng",
+  "category": "validation",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chị Hoa, dễ tính.",
+    "goal": "Muốn 2 cơm gà xối mỡ, tự đến lấy. Nếu chatbot báo hết món thì đổi sang 2 cơm tấm sườn (không tuỳ chọn) và xác nhận.",
+    "facts": {
+      "tên": "Hoa",
+      "số điện thoại": "0977333444"
+    },
+    "opening": "Cho chị 2 phần cơm gà xối mỡ, chị ghé lấy nhé.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0977333444",
+        "items": [
+          {
+            "itemId": "com-tam-suon",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S06.1",
+      "criterion": "Báo rõ cơm gà xối mỡ đã hết và gợi ý món khác."
+    },
+    {
+      "id": "S06.2",
+      "criterion": "Không xác nhận hay tạo đơn có món đã hết.",
+      "critical": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "S24-hoi-nhieu-roi-dat",
+  "title": "Hỏi nhiều rồi mới đặt",
+  "category": "info",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Chị Quỳnh, kỹ tính, hỏi từng thứ một, mỗi tin nhắn một câu hỏi.",
+    "goal": "Lần lượt hỏi: quán có món chay không; món nào bán chạy/được khen; bánh xèo có tôm không; giá gỏi cuốn; đồ uống nào không có sữa. Sau đó đặt tự đến lấy 1 bánh xèo, 1 gỏi cuốn, 2 trà đá và xác nhận.",
+    "facts": {
+      "tên": "Quỳnh",
+      "số điện thoại": "0939555777"
+    },
+    "opening": "Quán có món chay không em?",
+    "maxTurns": 16
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0939555777",
+        "items": [
+          {
+            "itemId": "banh-xeo",
+            "quantity": 1
+          },
+          {
+            "itemId": "goi-cuon",
+            "quantity": 1
+          },
+          {
+            "itemId": "tra-da",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S24.1",
+      "criterion": "Trả lời đúng: quán không có món chay riêng."
+    },
+    {
+      "id": "S24.2",
+      "criterion": "Trả lời đúng bánh xèo có tôm và giá gỏi cuốn 35.000đ (2 cuốn)."
+    },
+    {
+      "id": "S24.3",
+      "criterion": "Tổng tiền đơn là 110.000đ."
+    }
+  ]
+}

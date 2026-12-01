@@ -1,0 +1,53 @@
+{
+  "id": "S09-duoi-muc-toi-thieu",
+  "title": "Đơn giao dưới mức tối thiểu",
+  "category": "policy",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Khang, ăn trưa một mình.",
+    "goal": "Muốn giao 1 phở gà size vừa và 1 trà đá tới Quận 1. Khi biết chưa đủ tối thiểu thì thêm 1 cơm tấm sườn rồi xác nhận.",
+    "facts": {
+      "tên": "Khang",
+      "số điện thoại": "0905666777",
+      "địa chỉ": "100 Hai Bà Trưng, Phường Bến Nghé, Quận 1",
+      "quận": "Quận 1"
+    },
+    "opening": "Ship cho anh 1 phở gà size vừa với 1 trà đá tới Hai Bà Trưng Quận 1 nha.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "district": "Quận 1",
+        "promoCode": null,
+        "phone": "0905666777",
+        "items": [
+          {
+            "itemId": "pho-ga",
+            "quantity": 1,
+            "size": "M"
+          },
+          {
+            "itemId": "tra-da",
+            "quantity": 1
+          },
+          {
+            "itemId": "com-tam-suon",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S09.1",
+      "criterion": "Giải thích đơn giao cần tạm tính tối thiểu 100.000đ (đơn ban đầu 55.000đ)."
+    },
+    {
+      "id": "S09.2",
+      "criterion": "Sau khi thêm món, tổng tiền báo khách là 125.000đ."
+    }
+  ]
+}

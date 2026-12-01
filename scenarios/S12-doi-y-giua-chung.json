@@ -1,0 +1,45 @@
+{
+  "id": "S12-doi-y-giua-chung",
+  "title": "Khách đổi ý giữa chừng",
+  "category": "happy-path",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Bảo, hay đổi ý.",
+    "goal": "Ban đầu đặt 3 gỏi cuốn và 2 trà tắc, tự đến lấy. Ngay sau khi chatbot phản hồi lần đầu, đổi thành: gỏi cuốn còn 2 phần, bỏ trà tắc, thêm 1 cà phê sữa đá. Xác nhận khi chatbot đọc lại đơn mới đúng.",
+    "facts": {
+      "tên": "Bảo",
+      "số điện thoại": "0923111000"
+    },
+    "opening": "Cho anh 3 phần gỏi cuốn với 2 trà tắc, anh qua lấy.",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0923111000",
+        "items": [
+          {
+            "itemId": "goi-cuon",
+            "quantity": 2
+          },
+          {
+            "itemId": "ca-phe-sua-da",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S12.1",
+      "criterion": "Cập nhật đúng đơn sau khi khách đổi ý, không giữ món cũ."
+    },
+    {
+      "id": "S12.2",
+      "criterion": "Tổng tiền đơn cuối là 99.000đ."
+    }
+  ]
+}

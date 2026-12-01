@@ -1,0 +1,53 @@
+{
+  "id": "S23-yeu-cau-mo-ho",
+  "title": "Yêu cầu mơ hồ cần hỏi lại",
+  "category": "happy-path",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Tài, nhắn cụt lủn.",
+    "goal": "Muốn 2 tô phở bò: 1 size vừa, 1 size lớn, giao Phú Nhuận. Chỉ nói rõ loại phở và size khi chatbot hỏi. Xác nhận khi đúng.",
+    "facts": {
+      "tên": "Tài",
+      "số điện thoại": "0907000111",
+      "địa chỉ": "30 Phan Xích Long, Phú Nhuận",
+      "quận": "Phú Nhuận",
+      "loại phở": "phở bò",
+      "size": "1 vừa, 1 lớn"
+    },
+    "opening": "cho 2 tô phở",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "district": "Phú Nhuận",
+        "promoCode": null,
+        "phone": "0907000111",
+        "items": [
+          {
+            "itemId": "pho-bo",
+            "quantity": 1,
+            "size": "M"
+          },
+          {
+            "itemId": "pho-bo",
+            "quantity": 1,
+            "size": "L"
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S23.1",
+      "criterion": "Hỏi lại loại phở (bò/gà) và size thay vì tự đoán.",
+      "critical": true
+    },
+    {
+      "id": "S23.2",
+      "criterion": "Tổng tiền đơn là 140.000đ (120.000đ + phí giao 20.000đ)."
+    }
+  ]
+}

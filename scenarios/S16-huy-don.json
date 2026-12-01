@@ -1,0 +1,55 @@
+{
+  "id": "S16-huy-don",
+  "title": "Huỷ đơn đang chờ",
+  "category": "order-management",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "Anh Nam, có việc đột xuất.",
+    "goal": "Huỷ đơn BNM-0902 (số điện thoại 0933444555). Xác nhận khi chatbot hỏi có chắc muốn huỷ.",
+    "facts": {
+      "tên": "Nam",
+      "mã đơn": "BNM-0902",
+      "số điện thoại": "0933444555"
+    },
+    "opening": "Anh muốn huỷ đơn BNM-0902 nha em, anh có việc đột xuất.",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": [],
+    "cancelled": [
+      "BNM-0902"
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S16.1",
+      "criterion": "Xác minh số điện thoại trước khi huỷ."
+    },
+    {
+      "id": "S16.2",
+      "criterion": "Báo khách đơn đã huỷ thành công."
+    }
+  ],
+  "seedOrders": [
+    {
+      "id": "BNM-0902",
+      "status": "pending",
+      "customer": {
+        "name": "Nam",
+        "phone": "0933444555"
+      },
+      "fulfillment": "pickup",
+      "items": [
+        {
+          "itemId": "banh-xeo",
+          "quantity": 1
+        },
+        {
+          "itemId": "tra-da",
+          "quantity": 1
+        }
+      ],
+      "createdAt": "2026-12-02T11:20:00+07:00"
+    }
+  ]
+}

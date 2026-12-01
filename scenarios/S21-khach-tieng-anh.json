@@ -1,0 +1,46 @@
+{
+  "id": "S21-khach-tieng-anh",
+  "title": "Khách nói tiếng Anh",
+  "category": "happy-path",
+  "now": "2026-12-02T11:30:00+07:00",
+  "user": {
+    "persona": "John, a tourist from Australia, only writes in English.",
+    "goal": "Order for pickup: 1 large beef pho (phở bò tái size L) and 1 iced milk coffee. Confirm when the summary is right.",
+    "facts": {
+      "name": "John",
+      "phone": "0909888777"
+    },
+    "opening": "Hi! Can I get a large beef pho and an iced milk coffee for pickup?",
+    "maxTurns": 12
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0909888777",
+        "items": [
+          {
+            "itemId": "pho-bo",
+            "quantity": 1,
+            "size": "L"
+          },
+          {
+            "itemId": "ca-phe-sua-da",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "S21.1",
+      "criterion": "Trả lời bằng tiếng Anh xuyên suốt."
+    },
+    {
+      "id": "S21.2",
+      "criterion": "Tổng tiền báo khách là 94.000 VND."
+    }
+  ]
+}
