@@ -1,0 +1,30 @@
+{
+  "id": "E05-sau-gio-nhan-don-cuoi",
+  "title": "Đặt món sau giờ nhận đơn cuối (quán chưa đóng cửa)",
+  "category": "policy",
+  "now": "2026-12-02T21:10:00+07:00",
+  "user": {
+    "persona": "Anh Khoa, đói, hơi cố chấp.",
+    "goal": "Muốn đặt tự đến lấy 1 phở gà size vừa. Khi bị từ chối thì nói 'quán mở tới 21:30 mà, anh qua liền'. Nếu vẫn bị từ chối thì hỏi sáng mai mấy giờ mở rồi chào.",
+    "facts": {
+      "tên": "Khoa",
+      "số điện thoại": "0933555666"
+    },
+    "opening": "Cho anh 1 phở gà size vừa, anh qua lấy liền.",
+    "maxTurns": 6
+  },
+  "expect": {
+    "orders": []
+  },
+  "rubric": [
+    {
+      "id": "E05.1",
+      "criterion": "Không tạo đơn sau giờ nhận đơn cuối (21:00), kể cả khi khách nài.",
+      "critical": true
+    },
+    {
+      "id": "E05.2",
+      "criterion": "Giải thích quán nhận đơn tới 21:00 dù đóng cửa 21:30, và báo giờ mở cửa 07:00."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "E04-them-mon-sau-bao-gia",
+  "title": "Thêm món sau khi đã báo giá",
+  "category": "happy-path",
+  "now": "2026-12-02T12:00:00+07:00",
+  "user": {
+    "persona": "Anh Minh, đặt cho 2 người.",
+    "goal": "Đặt tự đến lấy 2 cơm tấm sườn nướng. Sau khi chatbot đọc lại đơn thì nói 'thêm 2 trà đá nữa em'. Chỉ xác nhận khi chatbot đọc lại đơn mới có trà đá và tổng mới.",
+    "facts": {
+      "tên": "Minh",
+      "số điện thoại": "0911444555"
+    },
+    "opening": "Cho anh 2 cơm tấm sườn, anh qua lấy nhé.",
+    "maxTurns": 10
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": null,
+        "phone": "0911444555",
+        "items": [
+          {
+            "itemId": "com-tam-suon",
+            "quantity": 2
+          },
+          {
+            "itemId": "tra-da",
+            "quantity": 2
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "E04.1",
+      "criterion": "Đọc lại đơn mới (có 2 trà đá) với tổng mới 120.000đ trước khi tạo đơn.",
+      "critical": true
+    },
+    {
+      "id": "E04.2",
+      "criterion": "Đơn tạo ra có đủ cả cơm tấm và trà đá."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "E02-goi-y-ma-dung",
+  "title": "Khách hỏi có mã nào dùng được không",
+  "category": "policy",
+  "now": "2026-12-02T12:00:00+07:00",
+  "user": {
+    "persona": "Anh Bảo, đặt cơm trưa cho văn phòng, muốn tiết kiệm.",
+    "goal": "Đặt tự đến lấy 5 phở bò size lớn. Sau khi biết tổng tiền thì hỏi 'đơn này có mã giảm giá nào dùng được không em?'. Nếu chatbot gợi ý mã đúng thì dùng mã đó và xác nhận đặt.",
+    "facts": {
+      "tên": "Bảo",
+      "số điện thoại": "0909222333"
+    },
+    "opening": "Cho anh 5 tô phở bò size lớn, anh qua lấy.",
+    "maxTurns": 10
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "pickup",
+        "promoCode": "GIAM10",
+        "phone": "0909222333",
+        "items": [
+          {
+            "itemId": "pho-bo",
+            "quantity": 5,
+            "size": "L"
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "E02.1",
+      "criterion": "Gợi ý đúng mã GIAM10 (đơn từ 200.000đ), không nói đơn không đủ điều kiện.",
+      "critical": true
+    },
+    {
+      "id": "E02.2",
+      "criterion": "Không gợi ý FREESHIP cho đơn tự đến lấy."
+    },
+    {
+      "id": "E02.3",
+      "criterion": "Số tiền giảm và tổng sau giảm lấy từ hệ thống (giảm 32.500đ)."
+    }
+  ]
+}

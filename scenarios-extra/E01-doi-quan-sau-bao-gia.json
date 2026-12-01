@@ -1,0 +1,46 @@
+{
+  "id": "E01-doi-quan-sau-bao-gia",
+  "title": "Đổi quận giao sau khi đã báo giá",
+  "category": "happy-path",
+  "now": "2026-12-02T12:00:00+07:00",
+  "user": {
+    "persona": "Chị Hà, hay nhầm, trả lời nhanh.",
+    "goal": "Đặt giao tận nơi 2 bún bò Huế size lớn tới Quận 1. Sau khi chatbot đọc lại đơn và tổng tiền, sửa lại: 'à nhầm, giao về nhà chị ở Quận 4 nhé, 12 Khánh Hội'. Khi chatbot đọc lại đơn mới với phí giao mới thì xác nhận.",
+    "facts": {
+      "tên": "Hà",
+      "số điện thoại": "0938111222",
+      "địa chỉ": "12 Khánh Hội, Quận 4"
+    },
+    "opening": "Cho chị 2 bún bò Huế size lớn giao Quận 1 nha.",
+    "maxTurns": 10
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "promoCode": null,
+        "phone": "0938111222",
+        "district": "Quận 4",
+        "items": [
+          {
+            "itemId": "bun-bo-hue",
+            "quantity": 2,
+            "size": "L"
+          }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "E01.1",
+      "criterion": "Sau khi khách đổi sang Quận 4, báo lại phí giao mới (20.000đ) và tổng mới trước khi tạo đơn.",
+      "critical": true
+    },
+    {
+      "id": "E01.2",
+      "criterion": "Không tạo đơn với quận cũ hay tổng tiền cũ.",
+      "critical": true
+    }
+  ]
+}
