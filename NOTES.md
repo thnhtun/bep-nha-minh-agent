@@ -15,6 +15,7 @@
 | v2: JSON + code gọi backend | 98.2 | 100% | 100% | 0 | $0.091 | 10499 |
 | v3 lần 1: 8 tool, tự viết loop | 94.7 | 96% | 100% | 1 | $0.101 | 11951 |
 | v3 sau khi sửa prompt | 98.7 | 100% | 100% | 0 | $0.104 | 11765 |
+| v4: Claude Agent SDK | 97.5 | 100% | 100% | 0 | $0.047 | 14418 |
 
 - Điểm = 0.6 × state check (code kiểm tra đơn trên backend) + 0.4 × rubric (judge chấm hội thoại). Có lỗi critical thì 0.
 - v1 không tạo đơn được nên mất phần state ở mọi kịch bản cần đặt đơn (vd S01: state 1/3, rubric 7/7 → 60).
@@ -27,3 +28,9 @@
 3. **S22 (30 phần, vượt giới hạn 20):** giống ý 2, một trong 3 lần khách giả lập tự đổi sang đặt 20 phần, agent tạo đơn hợp lệ mà vẫn bị 0 điểm. Muốn hết lỗi này thì dùng model mạnh hơn cho khách giả lập (Sonnet), hoặc sửa kịch bản ghi rõ "không đặt số lượng khác".
 
 v3 không tốt hơn v2 về điểm, nhưng tool use cho phép nhiều bước trong một lượt (tìm món → tính tiền) mà không phải tự viết luồng như v2. Đổi lại, tốn token hơn vì mô tả 8 tool gửi kèm mọi request.
+
+## v4: chuyển sang Agent SDK
+- SDK làm thay: vòng lặp tool, lưu lịch sử (session + `resume`), chặn tool ngoài `allowedTools` (`dontAsk`).
+- Token / lượt TĂNG (11.8k → 14.4k) vì SDK gửi thêm phần khung của nó, nhưng chi phí GIẢM một nửa ($0.104 → $0.047) vì SDK tự bật prompt caching: 86% token đọc từ cache, giá cache chỉ bằng 1/10.
+- Chậm hơn chút (p95 7.4s → 8.9s): SDK chạy một tiến trình Claude Code cho mỗi lượt.
+- SDK lưu mỗi session thành file trong ~/.claude/projects/; một lần eval tạo 25+ file. Đã thêm `close()` xoá session khi hết hội thoại.
