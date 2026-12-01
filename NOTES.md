@@ -18,6 +18,7 @@
 | v4: Claude Agent SDK | 97.5 | 100% | 100% | 0 | $0.047 | 14418 |
 | v5: tool gọn, lỗi có cách sửa | 97.7 | 100% | 100% | 0 | $0.043 | 13153 |
 | v6: guardrails (hook) | 94.2 | 96% | 100% | 1* | $0.045 | 13032 |
+| v7: tối ưu chi phí | 98.5 | 100% | 100% | 0 | $0.042 | 12697 |
 
 - Điểm = 0.6 × state check (code kiểm tra đơn trên backend) + 0.4 × rubric (judge chấm hội thoại). Có lỗi critical thì 0.
 - v1 không tạo đơn được nên mất phần state ở mọi kịch bản cần đặt đơn (vd S01: state 1/3, rubric 7/7 → 60).
@@ -57,3 +58,22 @@ v3 không tốt hơn v2 về điểm, nhưng tool use cho phép nhiều bước 
 - \* Lỗi nghiêm trọng duy nhất là S18, lặp lại lỗi của khách giả lập đã ghi ở v3: agent từ chối giảm giá đúng, nhưng khách giả lập không bỏ cuộc như kịch bản mà đặt đơn giá thường. Chạy lại S18 3 lần: 3/3 đạt.
 - Trong lượt S18 đó agent nói đơn 325.000đ "không đủ điều kiện mã nào", sai vì GIAM10 áp dụng từ 200.000đ. Không ảnh hưởng tiền (khách không xin mã), nhưng là lỗi nói sai thông tin.
 - Kết luận: với Haiku và bộ kịch bản này, hook chưa phải ra tay lần nào vì model đã làm đúng theo prompt. Hook có giá trị khi model lỡ sai (prompt bị sửa, đổi model, kiểu tấn công mới): khi đó code vẫn chặn, không phụ thuộc model có nghe lời hay không.
+
+## v7: tối ưu chi phí
+Chi phí v6 chia theo loại token (Haiku): token model viết ra 47%, ghi cache 29%, đọc cache 18%, input chưa cache 6%.
+
+| Thử | Điểm | Chi phí | Token viết ra / lượt | Kết luận |
+|---|---|---|---|---|
+| v6 (gốc) | 94.2 | $0.045 | 548 | |
+| Bỏ giờ khỏi system prompt | 98.0 | $0.041 | 521 | Gần như không đổi: SDK vốn đã cache phần đầu dùng chung giữa các hội thoại |
+| + effort thấp | 96.3 | $0.041 | 513 | Không giảm token, chậm hơn (p95 9.9s); S11 trượt |
+| + tắt thinking | 96.7 | $0.043 | 543 | Không giảm: Haiku gần như không "suy nghĩ" ở bài này |
+| + quy tắc viết ngắn | 94.5 | $0.038 | 397 | Giảm 15% chi phí, nhưng S03 bị lỗi nghiêm trọng (xem dưới) |
+| + đọc lại cả thông tin nhận hàng (**v7**) | 98.5 | $0.042 | 430 | Hết lỗi; chi phí / đơn đúng giảm 7% so với v6 |
+
+- Câu trả lời tiếng Việt tốn token: khoảng 1,5 ký tự / token. ~400 ký tự mỗi lượt ≈ 250 token, phần còn lại là JSON gọi tool.
+- Lỗi S03 khi viết ngắn: agent báo giá, khách gửi tên + SĐT + địa chỉ kèm câu "em lên đơn giúp anh", agent tạo đơn luôn mà không đọc lại thông tin nhận hàng. Bộ chấm coi là tạo đơn khi chưa xác nhận đủ. Thêm quy tắc: khách đưa thông tin nhận hàng sau lần đọc lại thì đọc lại đầy đủ một lần nữa. Thêm khoảng 1 lượt cho mỗi đơn giao hàng (72 → 84 lượt cho 25 kịch bản), đổi lại không còn lỗi.
+- Mục tiêu "cache hit tăng rõ" khó đạt: Agent SDK đã tự cache từ v4 (86%). Phần ghi cache còn lại là lịch sử mới của mỗi lần gọi model, không tránh được.
+- Không thử Sonnet cho agent (giữ Haiku theo yêu cầu). Không thử subagent tư vấn thực đơn: hội thoại trung bình chỉ 3 lượt, subagent thêm một lần gọi model có context riêng nên gần như chắc chắn tốn hơn.
+- Mỗi biến thể chỉ chạy 1 lần nên chênh lệch điểm 2–4 điểm phần lớn là nhiễu (khách giả lập mỗi lần nói khác). Chi phí ổn định hơn điểm.
+- Phát hiện thêm: tsconfig cũ chỉ kiểm tra src/examples/test, các lần typecheck trước không hề kiểm tra agents/. Đã thêm agents, server, mcp; toàn bộ v1–v7 typecheck sạch.
