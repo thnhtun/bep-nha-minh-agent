@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "bep-nha-minh-menu": { "command": "npx", "args": ["tsx", "mcp/menu-server.ts"] }
+  }
+}
