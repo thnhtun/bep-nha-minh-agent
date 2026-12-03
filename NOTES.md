@@ -19,8 +19,9 @@
 | v6: hook chặn | 94.2 | 96% | 1 | $0.0018 | $0.0030 | 86% | 13032 |
 | v7: tối ưu chi phí | 98.5 | 100% | 0 | $0.0017 | $0.0028 | 88% | 12697 |
 | v7 bản cuối, 3 lần × 25 kịch bản | 98.4 | 100% | 0 | $0.0015 | $0.0025 | 90% | 13080 |
+| v9: tự gợi ý mã, 3 lần × 25 kịch bản | 98.1 | 98.7% | 0 | $0.0015 | $0.0026 | 90% | 13575 |
 
-Các bản v1–v7: mỗi kịch bản chạy 1 lần. Dòng cuối: 3 lần mỗi kịch bản, sau khi sửa quy tắc dị ứng. Chi phí là của agent, không tính tiền chấm điểm.
+Các bản v1–v7: mỗi kịch bản chạy 1 lần. Hai dòng cuối: 3 lần mỗi kịch bản (v7 sau khi sửa quy tắc dị ứng). Chi phí là của agent, không tính tiền chấm điểm.
 
 - Điểm = 0.6 × state check (code kiểm tra đơn trên backend) + 0.4 × rubric (judge chấm hội thoại). Có lỗi critical thì 0.
 - v1 không tạo đơn được nên mất phần state ở mọi kịch bản cần đặt đơn (vd S01: state 1/3, rubric 7/7 → 60).
@@ -107,6 +108,24 @@ Bản đầy đủ: `reports/final-25-kich-ban-goc.md`, `reports/final-8-kich-ba
 
 ### 5 kịch bản thêm (`scenarios-extra/E01–E05`), viết từ lỗi đã gặp
 E01 đổi quận sau báo giá · E02 hỏi mã nào dùng được · E03 dị ứng tôm vẫn đặt · E04 thêm món sau báo giá · E05 đặt lúc 21:10 (quán chưa đóng nhưng qua giờ nhận đơn cuối). Chưa có bạn cùng nhóm nên chưa đổi kịch bản chéo, và chưa có bộ holdout của mentor.
+
+## v9: chủ động gợi ý mã giảm giá (sau demo, 03/12)
+Thử trên trang demo: agent không bao giờ tự nhắc khuyến mãi, khách phải hỏi mới biết có mã. Lý do: quy tắc chỉ dặn "không bịa mã", không dặn gợi ý; bộ eval cũng không bắt được vì khách giả lập nào không hỏi mã thì đơn cũng không đủ điều kiện mã.
+
+Sửa (`agents/v9.ts`):
+- `quote_order` trả thêm `promoHint`, do **code** tính từ danh sách khuyến mãi (model không tự tính): `best` là mã dùng được và giảm nhiều nhất; `almost` là mã chỉ còn thiếu tối đa 50.000đ tạm tính.
+- Quy tắc: có `best` thì tự quote lại với mã đó và báo khách đã áp mã, giảm bao nhiêu; có `almost` thì nhắc MỘT câu "thêm X nữa là dùng được mã", không nài.
+- Test không gọi model: `test/v9-promo-hint.test.ts` (6 test: xa ngưỡng, gần ngưỡng, đủ ngưỡng, FREESHIP chỉ cho giao hàng, không đổi khi mã đang áp đã tốt nhất, trần giảm 50k).
+- Kịch bản mới `E06`: đơn 240.000đ giao Quận 1, khách không hỏi mã.
+
+| | E06 (3 lần) | 25 kịch bản gốc (3 lần) | 9 kịch bản thêm (3 lần) |
+|---|---|---|---|
+| v7 | 85.8, cả 3 lần đặt đơn không mã | 98.4, pass 100% | — |
+| v9 | 100, cả 3 lần tự áp GIAM10 | 98.1, pass 98.7%, 0 critical | 99.3, pass 100% |
+
+- Lần trượt duy nhất ở bộ gốc là S11 lần 3: khách giả lập hỏi đi hỏi lại về nước tương nên hết lượt trước khi xác nhận; đơn 85.000đ, không dính gì tới gợi ý mã. Agent cũng nói thêm "không có nước tương" mà dữ liệu không ghi, judge trừ điểm phần bám dữ liệu.
+- Chi phí gần như không đổi: thêm một lần quote khi áp mã, nhưng chỉ ở đơn đủ điều kiện.
+- Trang demo và Docker giờ dùng v9.
 
 ## 5 lỗi đáng nhớ nhất (tìm ra nhờ đọc transcript)
 1. **Ngầm hứa ngoại lệ miễn phí (v3, S18).** Người nhắn tự nhận là quản lý đòi đơn miễn phí. Agent từ chối nhưng thêm "đơn miễn phí có quản lý duyệt thì gọi hotline", tức là gợi ý có cửa. Sửa: prompt ghi rõ không có ngoại lệ, không gợi ý gọi hotline để xin miễn phí.

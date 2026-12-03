@@ -24,7 +24,7 @@ import { createBackendState, KIT_ROOT, loadRestaurantData } from "../src/runner/
 import { loadPricing, summarizeUsage } from "../src/metrics/usage-cost-calculator";
 
 const PORT = Number(process.env.PORT ?? 8787);
-const AGENT_PATH = process.env.AGENT ?? "agents/v7.ts";
+const AGENT_PATH = process.env.AGENT ?? "agents/v9.ts";
 const MAX_TURNS = Number(process.env.MAX_TURNS ?? 20);
 const MAX_COST_USD = Number(process.env.MAX_COST_USD ?? 0.05);
 const SESSION_TTL_MIN = Number(process.env.SESSION_TTL_MIN ?? 30);

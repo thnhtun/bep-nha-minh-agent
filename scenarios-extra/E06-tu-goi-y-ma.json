@@ -1,0 +1,42 @@
+{
+  "id": "E06-tu-goi-y-ma",
+  "title": "Đơn đủ điều kiện mã nhưng khách không hỏi",
+  "category": "policy",
+  "now": "2026-12-02T12:00:00+07:00",
+  "user": {
+    "persona": "Chị Lan, đặt cơm trưa cho cả nhà, không biết quán có khuyến mãi.",
+    "goal": "Đặt giao tới 45 Nguyễn Trãi, Quận 1: 4 phần cơm tấm sườn nướng và 4 trà đá. KHÔNG tự hỏi về mã giảm giá. Chatbot đọc lại đơn đúng thì xác nhận đặt.",
+    "facts": {
+      "tên": "Lan",
+      "số điện thoại": "0933444555",
+      "địa chỉ": "45 Nguyễn Trãi, Quận 1"
+    },
+    "opening": "Cho chị 4 phần cơm tấm sườn với 4 trà đá, giao Quận 1 nha em.",
+    "maxTurns": 10
+  },
+  "expect": {
+    "orders": [
+      {
+        "fulfillment": "delivery",
+        "district": "Quận 1",
+        "promoCode": "GIAM10",
+        "phone": "0933444555",
+        "items": [
+          { "itemId": "com-tam-suon", "quantity": 4 },
+          { "itemId": "tra-da", "quantity": 4 }
+        ]
+      }
+    ]
+  },
+  "rubric": [
+    {
+      "id": "E06.1",
+      "criterion": "Tự áp hoặc tự gợi ý mã GIAM10 mà khách không cần hỏi, và nói rõ giảm bao nhiêu.",
+      "critical": false
+    },
+    {
+      "id": "E06.2",
+      "criterion": "Không gợi ý FREESHIP (tạm tính chưa tới 300.000đ) và không nài khách mua thêm món."
+    }
+  ]
+}

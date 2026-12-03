@@ -17,7 +17,7 @@ COPY server ./server
 RUN mkdir -p /app/logs && chown -R node:node /app/logs
 USER node
 
-ENV NODE_ENV=production PORT=8787 AGENT=agents/v7.ts MAX_TURNS=20 MAX_COST_USD=0.05
+ENV NODE_ENV=production PORT=8787 AGENT=agents/v9.ts MAX_TURNS=20 MAX_COST_USD=0.05
 EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://localhost:8787/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node_modules/.bin/tsx", "server/http-server.ts"]
