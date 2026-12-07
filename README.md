@@ -8,6 +8,15 @@ Nhân viên trực tin nhắn bằng AI cho nhà hàng "Bếp Nhà Mình". Chatb
 
 *Video đầy đủ (56 giây, tốc độ thật): [docs/demo.mp4](docs/demo.mp4)*
 
+### Thêm video
+
+| Trên điện thoại | Tra cứu và huỷ đơn | Hỏi đáp và hậu trường |
+|---|---|---|
+| ![Trên điện thoại](docs/video-dien-thoai.gif) | ![Tra cứu và huỷ đơn](docs/video-tra-huy-don.gif) | ![Hỏi đáp và hậu trường](docs/video-hoi-dap-hau-truong.gif) |
+| Hỏi món nào không có đậu phộng, chọn món từ thực đơn, đặt tự đến lấy, mở phiếu đơn và hậu trường. [MP4, 49 giây](docs/video-dien-thoai.mp4) | Đặt đơn, tra lại đơn bằng mã + số điện thoại, huỷ đơn; các bước của đơn chuyển sang "Đã huỷ". [MP4, 47 giây](docs/video-tra-huy-don.mp4) | Hỏi phí giao Bình Thạnh, hỏi giao Thủ Đức (ngoài vùng giao), hỏi món chay; xem hậu trường rồi đổi sang giao diện tối. [MP4, 43 giây](docs/video-hoi-dap-hau-truong.mp4) |
+
+GIF được tua nhanh khoảng 1,8 lần. Bản MP4 chạy đúng tốc độ thật, kể cả thời gian chờ AI trả lời.
+
 ## Kết quả
 
 | | Điểm (0–100) | Đạt | Lỗi nghiêm trọng | Chi phí / hội thoại |
