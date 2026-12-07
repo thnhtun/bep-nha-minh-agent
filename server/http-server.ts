@@ -1,10 +1,11 @@
 /**
  * v8 — Bọc agent thành HTTP service nhỏ.
  *
- *   POST /chat   { "sessionId"?: string, "message": string }
- *             → { "sessionId", "reply", "turn", "costUsd" }
+ *   POST /chat     { "sessionId"?: string, "message": string }
+ *               → { "sessionId", "reply", "turn", "costUsd", "debug", "order" }
+ *   GET  /api/info thông tin quán + thực đơn cho trang demo (giờ, đang nhận đơn không, khuyến mãi, món)
  *   GET  /health
- *   GET  /        trang chat demo (server/public/index.html)
+ *   GET  /         trang chat demo (server/public/index.html)
  *
  * - Mỗi sessionId là một hội thoại (một agent riêng). Không gửi sessionId thì tạo mới.
  * - Mọi session dùng chung MỘT backend nhà hàng (đơn khách này tạo, khách kia tra được nếu đúng mã + SĐT).
@@ -20,6 +21,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import type { RestaurantAgent as Agent, CreateAgent } from "../src/contract";
 import { RestaurantBackend, type BackendState } from "../src/backend/restaurant-backend";
+import { calculateQuote } from "../src/backend/order-quote-calculator";
+import { normalizePhone } from "../src/backend/text-and-time-utils";
+import type { Order, OrderDraft, Quote } from "../src/backend/restaurant-types";
 import { createBackendState, KIT_ROOT, loadRestaurantData } from "../src/runner/scenario-loader";
 import { loadPricing, summarizeUsage } from "../src/metrics/usage-cost-calculator";
 
@@ -55,7 +59,51 @@ function sessionState(): BackendState {
   };
 }
 
-interface Session { agent: Agent; state: BackendState; turns: number; costUsd: number; lastActive: number; busy: boolean }
+/** Đơn mà trang demo hiển thị ở cột "Đơn hàng": báo giá gần nhất, rồi đơn đã đặt / đã huỷ. */
+interface OrderView {
+  stage: "quoted" | "placed" | "cancelled";
+  quote: Quote;
+  orderId?: string;
+  customer?: { name: string; phone: string; address?: string };
+}
+interface Session { agent: Agent; state: BackendState; turns: number; costUsd: number; lastActive: number; busy: boolean; order?: OrderView }
+
+const viewOf = (o: Order): OrderView => ({
+  stage: o.status === "cancelled" ? "cancelled" : "placed",
+  quote: o.quote, orderId: o.id, customer: o.customer,
+});
+
+/** Cập nhật đơn đang hiển thị từ các lời gọi backend của lượt vừa xong (chỉ đọc, không gọi lại backend). */
+function updateOrderView(s: Session, calls: BackendState["callLog"]) {
+  for (const c of calls) {
+    if (!c.ok) continue;
+    if (c.method === "quoteOrder") {
+      const q = calculateQuote(data, c.args[0] as OrderDraft); // tính lại không ghi log, cùng kết quả agent thấy
+      if (q.ok) s.order = { stage: "quoted", quote: q.data };
+    } else if (c.method === "placeOrder") {
+      const phone = normalizePhone((c.args[1] as { phone?: string })?.phone ?? "");
+      const mine = [...shared.orders.values()].filter((o) => !shared.seedOrderIds.has(o.id) && o.customer.phone === phone);
+      const newest = mine.sort((a, b) => Number(b.id.slice(4)) - Number(a.id.slice(4)))[0];
+      if (newest) s.order = viewOf(newest);
+    } else if (c.method === "getOrder" || c.method === "cancelOrder") {
+      const o = shared.orders.get(String(c.args[0]).toUpperCase());
+      if (o) s.order = viewOf(o);
+    }
+  }
+}
+
+/** Thông tin cho trang demo. Đọc thẳng dữ liệu quán, không đi qua agent. */
+function publicInfo() {
+  const info = new RestaurantBackend(sessionState()).getRestaurantInfo();
+  return {
+    name: info.name, address: info.address, hotline: info.hotline, localTime: info.localTime,
+    acceptingOrders: info.acceptingOrders, hours: info.hours,
+    deliveryZones: info.deliveryZones, deliveryMinSubtotal: info.deliveryMinSubtotal,
+    deliveryMinutes: info.deliveryMinutes, pickupReadyMinutes: info.pickupReadyMinutes,
+    promotions: info.promotions, allergenNames: info.allergenNames,
+    menu: data.menu.map(({ aliases: _a, ...m }) => m),
+  };
+}
 const sessions = new Map<string, Session>();
 
 async function closeSession(id: string) {
@@ -117,6 +165,7 @@ async function handleChat(req: IncomingMessage, res: ServerResponse) {
     s.costUsd += t.costUsd;
     s.lastActive = Date.now();
     const calls = s.state.callLog.slice(logStart);
+    updateOrderView(s, calls);
     const turnInfo = {
       latencyMs: Math.round(performance.now() - started),
       tools: calls.map((c) => `${c.method}${c.ok ? "" : "!"}`),
@@ -127,7 +176,7 @@ async function handleChat(req: IncomingMessage, res: ServerResponse) {
     log({ event: "turn", sessionId, turn: s.turns, ...turnInfo, sessionCostUsd: Number(s.costUsd.toFixed(5)) });
     // `debug` để trang demo hiện phần "hậu trường": tool đã gọi (kèm tham số rút gọn), token, chi phí.
     const debug = { ...turnInfo, calls: calls.map((c) => ({ method: c.method, ok: c.ok, args: JSON.stringify(c.args).slice(1, -1).slice(0, 160) })) };
-    send(res, 200, { sessionId, reply, turn: s.turns, costUsd: Number(s.costUsd.toFixed(5)), debug });
+    send(res, 200, { sessionId, reply, turn: s.turns, costUsd: Number(s.costUsd.toFixed(5)), debug, order: s.order ?? null });
   } catch (err) {
     log({ event: "error", sessionId, error: String(err) });
     send(res, 500, { error: "Lỗi hệ thống" });
@@ -141,6 +190,7 @@ const server = createServer((req, res) => {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     return void res.end(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "public/index.html")));
   }
+  if (req.method === "GET" && req.url === "/api/info") { shared.now = nowVN(); return send(res, 200, publicInfo()); }
   if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, sessions: sessions.size, agent: AGENT_PATH });
   if (req.method === "POST" && req.url === "/chat") return void handleChat(req, res);
   send(res, 404, { error: "not found" });

@@ -4,9 +4,9 @@ Nhân viên trực tin nhắn bằng AI cho nhà hàng "Bếp Nhà Mình". Chatb
 
 Đây là project học xây AI agent trong 8 tuần, đi từ một chatbot đơn giản tới bản chạy được như dịch vụ thật. Mỗi phiên bản đều được chấm bằng cùng một bộ bài kiểm tra 25 tình huống (cộng 9 tình huống tự viết thêm), nên đo được bản nào tốt hơn và rẻ hơn bao nhiêu.
 
-![Demo: khách đặt món, AI nhắc mã giảm giá, tạo đơn, rồi từ chối yêu cầu đơn miễn phí](docs/demo.gif)
+![Demo: chọn món từ thực đơn, AI nhắc mã giảm giá, áp mã, tạo đơn](docs/demo.gif)
 
-*Video đầy đủ (49 giây, tốc độ thật): [docs/demo.mp4](docs/demo.mp4)*
+*Video đầy đủ (56 giây, tốc độ thật): [docs/demo.mp4](docs/demo.mp4)*
 
 ## Kết quả
 
@@ -19,14 +19,31 @@ Kết quả bản hiện tại: chạy 25 tình huống, mỗi tình huống 3 l
 
 ## Trang chat demo
 
-| Đặt món, AI tự áp mã giảm giá | Thử "làm khó": đòi đơn miễn phí | Trên điện thoại |
-|---|---|---|
-| ![Đặt món](docs/demo-dat-mon.png) | ![Từ chối đơn miễn phí](docs/demo-tu-choi.png) | ![Điện thoại](docs/demo-dien-thoai.png) |
+![Màn hình chào: thông tin quán, ưu đãi đang chạy, gợi ý câu hỏi](docs/man-chao.png)
 
-- **Bên trái là khung chat**, nhắn như khách thật. Có sẵn vài câu gợi ý để bấm thử.
-- **Bên phải là "Hậu trường"**: mỗi lượt AI đã tra cứu gì (tìm món, tính tiền, tạo đơn...), mất bao lâu, đọc / viết bao nhiêu token và tốn bao nhiêu tiền.
+| Báo giá: còn thiếu bao nhiêu thì được mã | Đã đặt: mã tự áp, các bước của đơn |
+|---|---|
+| ![Đơn đã báo giá](docs/don-bao-gia.png) | ![Đơn đã đặt](docs/don-da-dat.png) |
+| **Thực đơn: chọn món rồi đưa vào tin nhắn** | **Hậu trường: AI làm gì, tốn bao nhiêu** |
+| ![Thực đơn](docs/thuc-don.png) | ![Hậu trường](docs/hau-truong.png) |
+
+| Giao diện tối | Điện thoại: màn chào | Điện thoại: đơn hàng |
+|---|---|---|
+| ![Giao diện tối](docs/giao-dien-toi.png) | ![Điện thoại màn chào](docs/phone-chao.png) | ![Điện thoại đơn hàng](docs/phone-don.png) |
+
+- **Màn chào:** giờ mở cửa, có đang nhận đơn không, giao hàng, các mã giảm giá đang chạy và vài câu gợi ý để bấm thử. Thông tin lấy từ dữ liệu quán (`GET /api/info`).
+- **Khung chat:** sau mỗi câu trả lời có nút trả lời nhanh theo tình huống, ví dụ "Đúng rồi, đặt giúp mình" khi AI vừa đọc lại đơn, hoặc nút tra / huỷ đơn khi đơn đã đặt.
+- **Thực đơn:** mở dạng ngăn kéo. Tìm món không cần gõ dấu, xem chất gây dị ứng, chọn số lượng theo size, rồi bấm "Đưa vào tin nhắn" để soạn sẵn câu đặt món.
+- **Cột "Đơn hàng":**
+  - các bước của đơn: chọn món, báo giá, đã đặt, quán nhận;
+  - phiếu đơn với tạm tính, tiền giảm, phí giao, tổng;
+  - thanh "còn thiếu bao nhiêu tiền nữa thì được mã".
+
+  Số tiền lấy từ hệ thống tính tiền của quán, không lấy từ câu trả lời của AI.
+- **Cột "Hậu trường":** mỗi lượt AI tra cứu gì, mất bao lâu, chi phí, tỷ lệ đọc lại từ cache, biểu đồ token từng lượt.
   - Chấm xanh: công cụ chạy thành công.
   - Chấm đỏ: hệ thống báo lỗi (thiếu size, ngoài vùng giao...) và AI phải hỏi lại khách.
+- Có giao diện sáng / tối. Trên điện thoại, cột đơn hàng và hậu trường mở dạng ngăn kéo từ dưới lên.
 
 ## Chatbot làm được gì
 
@@ -146,7 +163,7 @@ npm test                  # test không gọi model: bộ kit, lớp chặn, g�
 npm run serve        # cổng 8787; biến: PORT, AGENT, MAX_TURNS (20), MAX_COST_USD (0.05), DEMO_NOW
 curl -s -X POST localhost:8787/chat -H 'content-type: application/json' \
   -d '{"message":"Phở bò giá bao nhiêu?"}'
-# → {"sessionId":"...","reply":"...","turn":1,"costUsd":0.0004,"debug":{...}}
+# → {"sessionId":"...","reply":"...","turn":1,"costUsd":0.0004,"debug":{...},"order":null}
 # Lượt sau gửi kèm "sessionId" để nối hội thoại.
 ```
 
